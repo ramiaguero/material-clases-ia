@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mapa de herramientas de IA: qué usar para qué</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<style>
+  :root {
+    --bg: #14110f;
+    --panel: #201b17;
+    --line: #3a312a;
+    --text: #f2ebe3;
+    --muted: #b3a79a;
+    --accent: #e8825a;
+    --accent2: #f0b27a;
+    --ok: #7bc58f;
+    --bad: #e06c6c;
+    --r-background-color: var(--bg);
+    --r-main-color: var(--text);
+    --r-heading-color: #fff;
+    --r-link-color: var(--accent);
+    --r-main-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r-heading-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r-code-font: "Cascadia Code", Consolas, monospace;
+    --r-main-font-size: 34px;
+  }
+  .reveal { font-weight: 400; }
+  .reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: -0.01em; }
+  .reveal h1 { font-size: 2.1em; }
+  .reveal h2 { font-size: 1.45em; margin-bottom: .5em; }
+  .reveal h3 { font-size: 1em; color: var(--accent2); }
+  .reveal .slides section { text-align: left; }
+  .reveal .slides section.center-text { text-align: center; }
+  .reveal ul, .reveal ol { display: block; margin-left: 1em; }
+  .reveal li { margin: .35em 0; }
+  .reveal li::marker { color: var(--accent); }
+  .reveal .muted { color: var(--muted); }
+  .reveal .accent { color: var(--accent); }
+  .reveal .small { font-size: .72em; }
+  .reveal .tag {
+    display: inline-block; font-size: .5em; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: .15em .8em; margin-bottom: 1em;
+  }
+  .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .reveal .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .reveal .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  .reveal .card h3 { margin: 0 0 .3em; }
+  .reveal .card p { margin: 0; font-size: .78em; color: var(--muted); line-height: 1.35; }
+  .reveal .card.bad { border-color: var(--bad); }
+  .reveal .card.ok { border-color: var(--ok); }
+  .reveal .card.bad h3 { color: var(--bad); }
+  .reveal .card.ok h3 { color: var(--ok); }
+  .reveal .quote {
+    background: var(--panel); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+    padding: 14px 22px; font-size: .8em; line-height: 1.4; margin: .5em 0;
+  }
+  .reveal table { font-size: .66em; border-collapse: collapse; width: 100%; }
+  .reveal th { color: var(--accent2); text-align: left; border-bottom: 2px solid var(--line); padding: .3em .6em; }
+  .reveal td { border-bottom: 1px solid var(--line); padding: .3em .6em; vertical-align: top; }
+  .reveal td.num, .reveal th.num { text-align: right; white-space: nowrap; }
+  .reveal tr.hl td { background: #2a231d; }
+  .reveal code { background: #2a231d; color: var(--accent2); padding: .05em .4em; border-radius: 6px; font-size: .9em; }
+  .reveal pre { width: 100%; box-shadow: none; font-size: .5em; margin: .4em 0; }
+  .reveal pre code { background: #1a1511; color: #f2ebe3; padding: 18px 22px; border-radius: 12px; border: 1px solid var(--line); line-height: 1.45; max-height: none; }
+  .reveal .progress { color: var(--accent); }
+  .reveal .slide-number { color: var(--muted); background: transparent; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 -->
+<section data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <span class="tag">Mapa de herramientas</span>
+  <h1>Qué usar para qué</h1>
+  <p class="muted">Cómo meter una IA en tu curso o producto por API: qué modelos hay en Claude, GPT y Gemini, cuánto cuestan y qué usar para cada cosa.</p>
+  <p class="small muted">Precios y nombres a diciembre de 2026. Esto cambia rápido: usalo como mapa, no como ley.</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <span class="tag">Parte 1 · El mapa</span>
+  <h2>Cada empresa te ofrece tres cosas</h2>
+  <div class="cols3">
+    <div class="card">
+      <h3>1. La app</h3>
+      <p>Donde chateás. Pagás una <strong>suscripción mensual</strong> fija. Es lo que usás vos a diario.</p>
+    </div>
+    <div class="card">
+      <h3>2. El agente</h3>
+      <p>No solo responde: <strong>hace tareas</strong> (programar, ordenar archivos, navegar). Suele venir en la misma suscripción.</p>
+    </div>
+    <div class="card">
+      <h3>3. La API</h3>
+      <p>Para meter la IA <strong>dentro de tu producto</strong>. Se paga <strong>por uso</strong>, aparte de la suscripción.</p>
+    </div>
+  </div>
+  <div class="quote">Pagar la suscripción <strong>no te da</strong> API, y pagar la API <strong>no te da</strong> la app. Son cuentas separadas. <strong>Hoy nos enfocamos en la tercera.</strong></div>
+</section>
+
+<!-- 3 -->
+<section>
+  <span class="tag">Parte 1 · Claude (Anthropic)</span>
+  <h2>Los modelos de Claude</h2>
+  <table>
+    <tr><th>Modelo</th><th class="num">Entrada / salida<br>por millón de tokens</th><th>Para qué</th></tr>
+    <tr><td><strong>Fable 5.2</strong></td><td class="num">$8 / $40</td><td>El más capaz. Tareas largas y difíciles.</td></tr>
+    <tr><td><strong>Opus 5.5</strong></td><td class="num">$4 / $20</td><td>El de uso general fuerte: código, análisis, trabajo serio.</td></tr>
+    <tr><td><strong>Sonnet 5.5</strong></td><td class="num">$2 / $10</td><td>El equilibrio para el día a día.</td></tr>
+    <tr><td><strong>Haiku 5.5</strong></td><td class="num">$0.10 / $0.50</td><td>Rápido y baratísimo: chatbots, clasificar, tareas simples.</td></tr>
+  </table>
+  <div class="quote"><strong>Por API:</strong> Claude trabaja con <strong>texto, imágenes y PDFs</strong>. Haiku para chats y tareas simples, Sonnet para corregir y razonar; Opus y Fable solo cuando hace falta. Tiene herramientas (para que maneje tu app) y búsqueda web.</div>
+</section>
+
+<!-- 4 -->
+<section>
+  <span class="tag">Parte 1 · GPT (OpenAI)</span>
+  <h2>Los modelos de OpenAI</h2>
+  <table>
+    <tr><th>Modelo</th><th class="num">Entrada / salida<br>por millón de tokens</th><th>Nivel</th></tr>
+    <tr><td><strong>GPT-6.3 Astra</strong></td><td class="num">$8 / $40</td><td>El más potente (y el más caro).</td></tr>
+    <tr><td><strong>GPT-6.2 Sol</strong></td><td class="num">$2 / $10</td><td>Intermedio: buena calidad, precio medio.</td></tr>
+    <tr><td><strong>GPT-6.1 Terra</strong></td><td class="num">$1 / $5</td><td>Económico para uso frecuente.</td></tr>
+    <tr><td><strong>GPT-6 Luna</strong></td><td class="num">$0.10 / $0.50</td><td>El más barato: chatbots y tareas simples.</td></tr>
+  </table>
+  <div class="quote"><strong>Por API:</strong> además del texto, OpenAI ofrece modelos de <strong>imagen</strong> (GPT Image), <strong>voz en vivo</strong> (Realtime) y <strong>transcripción</strong> de audio. Los precios de Luna y Sol calzan con Haiku y Sonnet.</div>
+</section>
+
+<!-- 5 -->
+<section>
+  <span class="tag">Parte 1 · Gemini (Google)</span>
+  <h2>Los modelos de Google</h2>
+  <table>
+    <tr><th>Modelo</th><th class="num">Entrada / salida<br>por millón de tokens</th><th>Para qué</th></tr>
+    <tr><td><strong>Gemini 4 Carbon</strong></td><td class="num">$4 / $20</td><td>Lo complejo: código difícil, matemática, agentes.</td></tr>
+    <tr><td><strong>Gemini 4 Hydrogen</strong></td><td class="num">$1.50 / $7.50</td><td>Uso diario, código y agentes. Tiene nivel gratis.</td></tr>
+    <tr><td><strong>Gemini 3.8 Flash</strong></td><td class="num">$0.75 / $3.75*</td><td>Rápido y barato, para agentes y empresa.</td></tr>
+    <tr><td><strong>Gemini 3.5 Flash-Lite</strong></td><td class="num">$0.30 / $2.50</td><td>Mucho volumen: traducir, procesar datos simples.</td></tr>
+  </table>
+  <p class="small muted" style="margin:.2em 0">* Precio de lanzamiento hasta el 31/12/2026; desde 2027 sube al doble.</p>
+  <div class="quote"><strong>Por API, Google cubre casi todo:</strong> texto, imágenes (<strong>Nano Banana</strong>), video con audio (<strong>Gemini Omni</strong>), voz en vivo y transcripción. Y varios modelos tienen <strong>nivel gratis</strong> para probar.</div>
+</section>
+
+<!-- 6 -->
+<section>
+  <span class="tag">Parte 1 · Qué le pedís a una API</span>
+  <h2>Dentro de tu curso: texto y documentos</h2>
+  <table>
+    <tr><th>Qué querés en tu curso o producto</th><th>Qué usás</th><th>Cuánto sale</th></tr>
+    <tr><td>Un <strong>tutor en el chat</strong> que responde dudas con el material de tu curso</td><td>Modelo <strong>chico</strong> (Haiku 5.5, GPT-6 Luna, Flash-Lite). Le pasás el material como contexto.</td><td>Centavos cada 1.000 consultas</td></tr>
+    <tr><td>Clasificar y contestar consultas de soporte; resumir o sacar datos</td><td>El mismo modelo <strong>chico</strong></td><td>Centavos cada 1.000</td></tr>
+    <tr><td>Corregir ejercicios y dar devolución al alumno</td><td>Modelo <strong>mediano</strong> (Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen)</td><td>~US$8 cada 1.000</td></tr>
+    <tr><td>Leer imágenes y PDFs (entregas, comprobantes)</td><td>Los tres lo hacen: le mandás el archivo en el pedido</td><td>Se cobra como texto de entrada</td></tr>
+    <tr><td>Buscar en la web dentro de tu producto</td><td>La herramienta de búsqueda de la API</td><td>Aparte. En Claude: US$10 cada 1.000 búsquedas</td></tr>
+  </table>
+</section>
+
+<!-- 7 -->
+<section>
+  <span class="tag">Parte 1 · Qué le pedís a una API</span>
+  <h2>Imagen, voz y video: acá hay que cambiar de empresa</h2>
+  <table>
+    <tr><th>Qué querés en tu producto</th><th>Qué usás</th><th>Cuánto sale</th></tr>
+    <tr><td>Generar imágenes</td><td>Gemini (Nano Banana 3) o OpenAI (GPT Image)</td><td>Gemini: ~US$0.03 por imagen</td></tr>
+    <tr><td>Transcribir audio</td><td>Gemini Transcribe o OpenAI (gpt-transcribe)</td><td>Una hora de audio: US$0.20 a US$0.30</td></tr>
+    <tr><td>Que tu producto hable (texto a voz)</td><td>Gemini Flash TTS, OpenAI o ElevenLabs</td><td>Se cobra por tokens de audio</td></tr>
+    <tr><td>Conversar por voz en vivo</td><td>Gemini Live o GPT Realtime</td><td>~US$0.02 a US$0.05 por minuto</td></tr>
+    <tr><td>Generar video con audio</td><td>Gemini (Omni)</td><td>~US$0.07 por segundo: 15 s ≈ US$1</td></tr>
+  </table>
+  <div class="quote">Claude <strong>lee</strong> imágenes y PDFs, pero <strong>no genera</strong> imágenes, voz ni video. Si lo necesitás, usás la API de otra empresa para esa parte. Y en video, <strong>fijá un tope de gasto</strong>.</div>
+</section>
+
+<!-- 7b -->
+<section>
+  <span class="tag">Parte 1 · Qué le pedís a una API</span>
+  <h2>Una IA que maneja tu aplicación</h2>
+  <div class="cols3">
+    <div class="card">
+      <h3>1. Le das herramientas</h3>
+      <p>Son funciones de <strong>tu app</strong>: "ver si este alumno pagó", "buscar la clase", "crear un cupón", "abrir un ticket".</p>
+    </div>
+    <div class="card">
+      <h3>2. La IA decide</h3>
+      <p>Lee lo que pide el usuario y <strong>elige qué herramienta usar</strong>. Ella <strong>pide</strong>: no ejecuta nada por su cuenta.</p>
+    </div>
+    <div class="card">
+      <h3>3. Tu servidor ejecuta</h3>
+      <p>Tu código hace la acción, <strong>si corresponde</strong>, y le devuelve el resultado para que responda.</p>
+    </div>
+  </div>
+  <div class="quote">Ejemplo: el alumno escribe "no me deja entrar a la clase 3". La IA consulta el estado de pago, ve que está al día, y le manda el link. <strong>Sin que vos intervengas.</strong></div>
+  <p class="small muted">Regla: la IA pide, <strong>tu servidor decide</strong>. Lo sensible (cobros, borrar, reembolsos) se confirma o no se le da.</p>
+</section>
+
+<!-- 8 -->
+<section data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <span class="tag">Parte 2 · La API</span>
+  <h2>Meter un chatbot en tu producto</h2>
+  <ul>
+    <li>Tu página manda el mensaje a <strong>tu servidor</strong>, tu servidor le pregunta al modelo por la <strong>API</strong>, y vuelve la respuesta.</li>
+    <li>Se paga <strong>por uso</strong>: por los <strong>tokens</strong> que entran y los que salen.</li>
+    <li>Un <strong>token</strong> es un pedacito de texto: unas 3 o 4 letras. 1.000 tokens son unas 700 palabras.</li>
+  </ul>
+  <div class="quote">Es el chatbot del que hablamos desde la clase 2: "lo vemos en profundidad, para que operen con seguridad". Hoy.</div>
+</section>
+
+<!-- 9 -->
+<section>
+  <span class="tag">Parte 2 · Cuánto cuesta</span>
+  <h2>¿Cuánto sale cada 1.000 consultas?</h2>
+  <div class="quote" style="margin:0 0 .4em"><strong>Una consulta</strong> = un mensaje del alumno + la respuesta de la IA. Por ejemplo: <strong>una duda</strong> al tutor, <strong>un ejercicio corregido</strong> o <strong>un mensaje de soporte</strong> contestado.</div>
+  <p class="small muted" style="margin:0 0 .3em">Cuenta de ejemplo: ~2.000 tokens de entrada (instrucciones + material + historial, unas 1.400 palabras) y ~400 de salida (una respuesta de unas 280 palabras).</p>
+  <table>
+    <tr><th>Modelo</th><th class="num">Cada 1.000 consultas</th><th>Nivel</th></tr>
+    <tr class="hl"><td><strong>Claude Haiku 5.5</strong> · GPT-6 Luna</td><td class="num">≈ US$0.40</td><td>Chatbot de soporte y preguntas frecuentes</td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite</td><td class="num">≈ US$1.60</td><td>Mucho volumen</td></tr>
+    <tr><td>GPT-6.1 Terra</td><td class="num">≈ US$4</td><td>Económico</td></tr>
+    <tr><td>Claude Sonnet 5.5 · GPT-6.2 Sol</td><td class="num">≈ US$8</td><td>Equilibrio</td></tr>
+    <tr><td>Claude Opus 5.5</td><td class="num">≈ US$16</td><td>Potente (rara vez hace falta)</td></tr>
+  </table>
+  <div class="quote">Para ubicarte: <strong>50 alumnos haciendo 20 preguntas</strong> cada uno son 1.000 consultas. Con un modelo chico, <strong>centavos</strong>. El gasto grande aparece si elegís un modelo de más, o si alguien abusa de tu chat.</div>
+</section>
+
+<!-- 10 -->
+<section>
+  <span class="tag">Parte 2 · Cómo se conecta</span>
+  <h2>La clave vive en el servidor, nunca en la página</h2>
+  <div class="cols3">
+    <div class="card">
+      <h3>1. Tu página</h3>
+      <p>El visitante escribe. La página manda el mensaje a <strong>tu propia función</strong>. No tiene ninguna clave.</p>
+    </div>
+    <div class="card">
+      <h3>2. Tu función</h3>
+      <p>Corre en Netlify. Tiene la <strong>clave de la API</strong> como variable de entorno y le habla al modelo.</p>
+    </div>
+    <div class="card">
+      <h3>3. El modelo</h3>
+      <p>Responde a tu función, y tu función le devuelve el texto a la página.</p>
+    </div>
+  </div>
+  <div class="quote">Es lo que vimos de "esconder no es proteger": si la clave está en el HTML, <strong>cualquiera la ve y te gasta el saldo</strong>.</div>
+</section>
+
+<!-- 11 -->
+<section>
+  <span class="tag">Parte 2 · El código</span>
+  <h2>La función completa son 15 líneas</h2>
+  <pre><code class="language-javascript">import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic(); // lee ANTHROPIC_API_KEY del entorno
+
+export default async (req) => {
+  const { mensaje } = await req.json();
+
+  const r = await client.messages.create({
+    model: "claude-haiku-5-5",
+    max_tokens: 600,               // tope de respuesta = tope de gasto
+    output_config: { effort: "low" },
+    system: "Sos el asistente de mi curso. Respondé solo sobre el curso, en voseo y breve.",
+    messages: [{ role: "user", content: mensaje }],
+  });
+
+  const texto = r.content.find((b) => b.type === "text")?.text ?? "";
+  return Response.json({ texto });
+};</code></pre>
+  <p class="small muted">No lo escribís vos: se lo pedís a Claude Code ("armame un chatbot con la API de Claude en una función de Netlify"). Lo importante es entender qué hace cada parte.</p>
+</section>
+
+<!-- 12 -->
+<section>
+  <span class="tag">Parte 2 · Que no te lo abusen</span>
+  <h2>Cinco protecciones antes de publicar</h2>
+  <ul>
+    <li><strong>Tope de gasto</strong> en el panel del proveedor. Si se pasa, se corta.</li>
+    <li><strong>Tope por respuesta</strong> (<code>max_tokens</code>) y <strong>límite de mensajes</strong> por usuario por día.</li>
+    <li><strong>Solo con login</strong> (lo de Supabase): sin cuenta, sin chat.</li>
+    <li><strong>Instrucciones cerradas:</strong> que responda solo sobre tu producto y no revele sus instrucciones.</li>
+    <li><strong>Sin datos sensibles:</strong> no le mandes datos reales de clientes ni claves.</li>
+  </ul>
+  <div class="quote">Probalo vos primero, <strong>intentando romperlo</strong>: pedile que ignore sus reglas y fijate qué contesta.</div>
+</section>
+
+<!-- 13 -->
+<section>
+  <span class="tag">Parte 2 · Qué modelo</span>
+  <h2>Empezá chico y subí solo si hace falta</h2>
+  <div class="cols3">
+    <div class="card ok">
+      <h3>Chico</h3>
+      <p><strong>Haiku 5.5 · GPT-6 Luna · Flash-Lite.</strong> Soporte, preguntas frecuentes, clasificar mensajes. Es donde arrancás.</p>
+    </div>
+    <div class="card">
+      <h3>Mediano</h3>
+      <p><strong>Sonnet 5.5 · GPT-6.2 Sol · Gemini Hydrogen.</strong> Explicar cosas, vender, responder con criterio.</p>
+    </div>
+    <div class="card">
+      <h3>Grande</h3>
+      <p><strong>Opus 5.5 · Astra · Carbon.</strong> Solo si el chat tiene que razonar cosas difíciles. Rara vez.</p>
+    </div>
+  </div>
+  <div class="quote">Armá <strong>20 preguntas reales</strong> de tus clientes y probalas en el modelo chico. Si responde bien, ya está. Si no, subí un escalón.</div>
+</section>
+
+<!-- 14 -->
+<section>
+  <span class="tag">Para llevarte</span>
+  <h2>Tu tarea de esta semana</h2>
+  <ol>
+    <li>Elegí <strong>un lugar de tu curso o producto</strong> donde una IA aportaría: un chat, una corrección, una imagen, una acción.</li>
+    <li>Entrá a la <strong>página de precios</strong> de la API que elijas y <strong>calculá cuánto te costaría</strong> con tu uso real.</li>
+    <li>Anotá <strong>20 casos reales</strong> (preguntas de tus alumnos, ejercicios a corregir) para probarlos con un modelo chico.</li>
+  </ol>
+  <div class="quote">No te cases con una sola empresa: los modelos nuevos salen todo el tiempo. <strong>Lo que dura es el criterio</strong>, no el nombre.</div>
+</section>
+
+<!-- 15 -->
+<section class="center-text" data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <h1>¿Preguntas?</h1>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    width: 1280,
+    height: 720,
+    margin: 0.06
+  });
+</script>
+</body>
+</html>

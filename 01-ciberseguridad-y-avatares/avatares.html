@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Avatares con IA</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<style>
+  :root {
+    --bg: #14110f;
+    --panel: #201b17;
+    --line: #3a312a;
+    --text: #f2ebe3;
+    --muted: #b3a79a;
+    --accent: #e8825a;
+    --accent2: #f0b27a;
+    --ok: #7bc58f;
+    --bad: #e06c6c;
+    --r-background-color: var(--bg);
+    --r-main-color: var(--text);
+    --r-heading-color: #fff;
+    --r-link-color: var(--accent);
+    --r-main-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r-heading-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r-code-font: "Cascadia Code", Consolas, monospace;
+    --r-main-font-size: 34px;
+  }
+  .reveal { font-weight: 400; }
+  .reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: -0.01em; }
+  .reveal h1 { font-size: 2.1em; }
+  .reveal h2 { font-size: 1.45em; margin-bottom: .5em; }
+  .reveal h3 { font-size: 1em; color: var(--accent2); }
+  .reveal .slides section { text-align: left; }
+  .reveal .slides section.center-text { text-align: center; }
+  .reveal ul, .reveal ol { display: block; margin-left: 1em; }
+  .reveal li { margin: .35em 0; }
+  .reveal li::marker { color: var(--accent); }
+  .reveal .muted { color: var(--muted); }
+  .reveal .accent { color: var(--accent); }
+  .reveal .small { font-size: .72em; }
+  .reveal .tag {
+    display: inline-block; font-size: .5em; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: .15em .8em; margin-bottom: 1em;
+  }
+  .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .reveal .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .reveal .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  .reveal .card h3 { margin: 0 0 .3em; }
+  .reveal .card p { margin: 0; font-size: .78em; color: var(--muted); line-height: 1.35; }
+  .reveal .card.bad { border-color: var(--bad); }
+  .reveal .card.ok { border-color: var(--ok); }
+  .reveal .card.bad h3 { color: var(--bad); }
+  .reveal .card.ok h3 { color: var(--ok); }
+  .reveal .quote {
+    background: var(--panel); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+    padding: 14px 22px; font-size: .8em; line-height: 1.4; margin: .5em 0;
+  }
+  .reveal table { font-size: .62em; border-collapse: collapse; width: 100%; }
+  .reveal th { color: var(--accent2); text-align: left; border-bottom: 2px solid var(--line); padding: .3em .6em; }
+  .reveal td { border-bottom: 1px solid var(--line); padding: .28em .6em; vertical-align: top; }
+  .reveal td:first-child { white-space: nowrap; font-weight: 600; }
+  .reveal code { background: #2a231d; color: var(--accent2); padding: .05em .4em; border-radius: 6px; font-size: .9em; }
+  .reveal .progress { color: var(--accent); }
+  .reveal .slide-number { color: var(--muted); background: transparent; }
+  .reveal .clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .reveal .clips.six { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .reveal .clips.six .clip video, .reveal .clips.six .clip.pending::before { height: 330px; }
+  .reveal .clip { position: relative; text-align: center; }
+  .reveal .clip video { width: 100%; height: 400px; object-fit: cover; border-radius: 10px; background: #000; display: block; margin: 0; }
+  .reveal .clip .cap { margin-top: .3em; font-size: .7em; color: var(--accent2); font-weight: 700; }
+  .reveal .clip.pending video { display: none; }
+  .reveal .clip.pending::before { content: "Pendiente\A" attr(data-file); white-space: pre; display: flex; align-items: center; justify-content: center; height: 400px; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: .5em; line-height: 1.6; }
+  .reveal td.ed { text-align: center; min-width: 3.2em; background: #241d17; cursor: text; }
+  .reveal td.ed:focus { outline: 2px solid var(--accent); background: #2f261d; }
+  .reveal td.tot { text-align: center; font-weight: 700; color: var(--accent2); }  .reveal textarea.notas { width: 100%; margin-top: .4em; background: #241d17; color: #f3e9df; border: 1px solid var(--line); border-radius: 8px; padding: .4em .6em; font-size: .5em; font-family: inherit; }
+  .reveal td.rev { color: var(--muted); text-align: center; }
+  .reveal td.rev.on { color: inherit; text-align: left; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 -->
+<section data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <span class="tag">Clase · Avatares con IA</span>
+  <h1>Videos con <span class="accent">personas digitales</span></h1>
+  <p class="muted">Qué opciones hay hoy, cuánto cuestan y qué cuidar</p>
+  <p class="small muted">Precios en USD, tomados de las páginas oficiales el 4 de diciembre de 2026.</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2>Tres tipos de avatar</h2>
+  <div class="cols3">
+    <div class="card"><h3>De biblioteca</h3><p>Elegís una persona digital que ya existe y le das un guion. Rápido y barato, pero otros la usan también.</p></div>
+    <div class="card"><h3>Un clon tuyo</h3><p>Grabás un video corto y la herramienta crea tu versión digital, con tu cara y tu voz.</p></div>
+    <div class="card"><h3>Video generativo con audio</h3><p>Describís la escena y el modelo inventa el video con voz. Sirve para anuncios, pero mantener siempre la misma cara es más difícil.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2>Para qué usarlo en tu negocio</h2>
+  <div class="cols3">
+    <div class="card"><h3>Post-compra</h3><p>Un video de bienvenida cuando alguien compra: siempre el mismo avatar, en el mismo tono.</p></div>
+    <div class="card"><h3>Clases del curso</h3><p>Explicaciones cortas sin tener que grabarte cada vez que cambia un contenido.</p></div>
+    <div class="card"><h3>Anuncios</h3><p>Videos tipo UGC (como si fuera un cliente hablando a cámara) para probar muchos mensajes.</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2>Avatares hablantes: precios mensuales</h2>
+  <table>
+    <tr><th>Herramienta</th><th>Desde (USD)</th><th>Para tener en cuenta</th></tr>
+    <tr><td>HeyGen</td><td>$29 · $49</td><td>Clona tu cara. Primera en lip-sync en una reseña (opinión).</td></tr>
+    <tr><td>Synthesia</td><td>$19 · $89</td><td>Biblioteca grande y avatares personales. Starter da unos 12 min, Pro unos 60.</td></tr>
+    <tr><td>Creatify</td><td>$15 · $55</td><td>Foco en anuncios UGC. Pro exporta hasta 10 min.</td></tr>
+    <tr><td>Akool</td><td>$12 (anual)</td><td>Clon y avatares. Sin marca de agua en planes pagos.</td></tr>
+    <tr><td>Tavus</td><td>$22</td><td>Pensada para conversar en tiempo real y para API.</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:.6em">D-ID, Hedra, Argil y Arcads: su página oficial no mostró precios.</p>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2>Video generativo con audio</h2>
+  <table>
+    <tr><th>Herramienta</th><th>Costo</th><th>Para tener en cuenta</th></tr>
+    <tr><td>Higgsfield</td><td>Starter $19</td><td>Reúne varios modelos, como Seedance, con lipsync propio.</td></tr>
+    <tr><td>Veo (Google)</td><td>Sin precio oficial leído</td><td>Terceros: desde $0,40 por segundo (sin confirmar).</td></tr>
+    <tr><td>Sora (OpenAI)</td><td>Discontinuado</td><td>App cerrada el 26/04/2026 y API el 24/09/2026.</td></tr>
+  </table>
+  <div class="quote">Sirven más para <strong>anuncios y escenas</strong> que para que <strong>tu cara</strong> hable siempre igual.</div>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2>La voz: ElevenLabs</h2>
+  <div class="cols">
+    <div>
+      <ul class="small">
+        <li><strong>Starter $6</strong>: clon de voz instantáneo.</li>
+        <li><strong>Creator $22</strong>: clon de voz profesional.</li>
+        <li><strong>Pro $99</strong>: más minutos y API de video.</li>
+        <li>Licencia comercial desde Starter.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ojo con el acento</h3>
+      <p>Documenta español de España y de México, no argentino. El acento depende de las muestras: grabalas con una voz rioplatense.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <h2>¿Y el español rioplatense?</h2>
+  <ul>
+    <li><strong>HeyGen</strong> lista voces es-AR y es-MX. La calidad rioplatense no está verificada.</li>
+    <li><strong>Synthesia</strong> lista es-AR con una sola voz masculina.</li>
+    <li><strong>ElevenLabs</strong> no lista argentino.</li>
+    <li>No hay una prueba independiente con acento argentino.</li>
+  </ul>
+  <div class="quote">Probá con <strong>tu guion</strong> y que lo escuche <strong>alguien que hable como tu público</strong>.</div>
+</section>
+
+<!-- 8 -->
+<section>
+  <h2>¿Qué tan realistas son?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Lo que sabemos</h3>
+      <p>Casi todo es opinión de blogs que prueban las herramientas y usan links de afiliado. HeyGen aparece primera en lip-sync y Synthesia segunda. D-ID: "alcanza".</p>
+    </div>
+    <div class="card bad">
+      <h3>Lo que no hay</h3>
+      <p>Una prueba ciega independiente para avatares de video. El ranking de votación pública que existe cubre solo video generativo.</p>
+    </div>
+  </div>
+  <div class="quote">Lo único confiable es <strong>probarlo vos</strong>, con el mismo guion, en dos herramientas.</div>
+</section>
+
+<!-- 9 -->
+<section>
+  <h2>Código abierto: no para arrancar</h2>
+  <table>
+    <tr><th>Modelo</th><th>Licencia</th><th>Requisitos</th></tr>
+    <tr><td>InfiniteTalk</td><td>Apache 2.0</td><td>480p y 720p. No fija un mínimo de memoria de video.</td></tr>
+    <tr><td>Wan2.2-S2V</td><td>Apache 2.0</td><td>Una GPU de 80 GB como mínimo.</td></tr>
+    <tr><td>HunyuanVideo-Avatar</td><td>No verificada</td><td>24 GB como mínimo, muy lento.</td></tr>
+  </table>
+  <ul class="small" style="margin-top:.6em">
+    <li>Alquilar una GPU de 80 GB cuesta de <strong>$1,7 a $4,4 por hora</strong>.</li>
+    <li>El español <strong>no está documentado</strong> en ninguno de los tres.</li>
+  </ul>
+</section>
+
+<!-- PRUEBA 1 -->
+<section data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <span class="tag">La prueba</span>
+  <h2>El mismo guion en todas las herramientas</h2>
+  <ul>
+    <li>Hicimos <strong>el mismo video en cada una</strong>: mismo guion, mismo formato, mismas condiciones.</li>
+    <li>Vertical <strong>9:16</strong>, de 20 a 30 segundos, en español rioplatense.</li>
+    <li>Cuando la herramienta clona, el <strong>mismo video de referencia</strong>.</li>
+    <li><strong>Sin editar</strong> después: se mira lo que sale.</li>
+    <li>Puntuamos <strong>a ciegas</strong>, sin saber de qué herramienta es cada clip.</li>
+  </ul>
+</section>
+
+<!-- PRUEBA 2 -->
+<section>
+  <span class="tag">La prueba</span>
+  <h2>El video</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Bienvenida post-compra</h3>
+      <p class="small" style="font-size:.7em">Tono cercano y tranquilo.</p>
+      <div class="quote" style="font-size:.7em;margin-top:.4em">"Hola, ¡gracias por tu compra! Me alegra mucho que hoy empieces el curso de fotografía con el celular. En unos minutos te llega un mail con tu acceso. Si tenés cualquier duda, escribime por WhatsApp. ¡Nos vemos adentro!"</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRUEBA 3 -->
+<section>
+  <span class="tag">La prueba</span>
+  <h2>Cómo puntuamos</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Puntaje de 1 a 5, por el chat</h3>
+      <p>Realismo del rostro y la piel<br>Sincronización de labios<br>Voz y acento rioplatense<br>Gestos y naturalidad<br>Fallas visibles (5 = ninguna)</p>
+    </div>
+    <div class="card">
+      <h3>Cómo lo escriben</h3>
+      <p>Una línea por clip, en ese orden:<br><strong>A 4 5 3 4 5</strong><br>(letra y cinco números)<br>Yo promedio lo que llega al chat.</p>
+    </div>
+  </div>
+  <div class="quote">Cada clip lleva una <strong>letra</strong>, sin nombre. Puntúan sin saber qué herramienta es y <strong>recién después</strong> se revela cuál era cuál.</div></section>
+
+<!-- PRUEBA 7 -->
+<section>
+  <span class="tag">Resultados</span>
+  <h2>Qué usó cada una</h2>
+  <table>
+    <tr><th>Herramienta</th><th>Qué usó</th><th>Para tener en cuenta</th></tr>
+    <tr><td>HeyGen</td><td>Avatar de biblioteca, motor Avatar IV, voz Argentina</td><td>Voz con acento argentino disponible</td></tr>
+    <tr><td>Synthesia</td><td>Avatar Jenny, voz "Verónica" (latinoamericano neutro)</td><td>Su agente agregó un tag de tono y fundidos</td></tr>
+    <tr><td>Creatify</td><td>Presentador de biblioteca, voz argentina</td><td>Foco en anuncios</td></tr>
+    <tr><td>Akool</td><td>Avatar de biblioteca, voz en español de México</td><td>No encontramos voz argentina</td></tr>
+    <tr><td>D-ID</td><td>Avatar Mia, voz Elena (es-AR)</td><td>En nuestra prueba salió cuadrado, con el avatar chico</td></tr>
+    <tr><td>Higgsfield</td><td>Modelo generativo Seedance 2.5 Flash, con audio</td><td>No es un avatar: genera una persona nueva en cada video</td></tr>
+  </table></section>
+
+<!-- 10 -->
+<section>
+  <h2>Cuánto cuesta en la práctica</h2>
+  <p class="small muted">Estimación: 20 videos de 1 minuto por mes.</p>
+  <table>
+    <tr><th>Uso</th><th>Opción</th><th>Costo mensual</th></tr>
+    <tr><td>Post-compra (tu cara y voz)</td><td>HeyGen</td><td>$29 (Creator, Avatar IV desde una foto) o $49 (Pro)</td></tr>
+    <tr><td>Clases del curso</td><td>Synthesia Pro</td><td>$89, o $59 con plan anual. Alternativa: HeyGen Pro a $49</td></tr>
+    <tr><td>Anuncios UGC</td><td>Creatify Pro</td><td>$55</td></tr>
+    <tr><td>Voz aparte</td><td>ElevenLabs Creator</td><td>$22</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:.6em">Si automatizás HeyGen por API, la ayuda oficial habla de unos $4 por minuto de Avatar IV en 1080p.</p>
+</section>
+
+<!-- 11 -->
+<section>
+  <h2>Para clonarte te piden consentimiento</h2>
+  <ul>
+    <li><strong>HeyGen:</strong> un video de consentimiento de menos de 30 segundos, de la misma persona que sale en el video.</li>
+    <li><strong>ElevenLabs:</strong> un chequeo de voz para verificar que el clon profesional es tu voz.</li>
+  </ul>
+  <div class="quote"><strong>Regla simple:</strong> usá solo tu cara y tu voz, o la de alguien que te dio permiso por escrito.</div>
+</section>
+
+<!-- 13 -->
+<section>
+  <h2>Buenas prácticas con un avatar</h2>
+  <div class="cols">
+    <ul class="small">
+      <li>Avisá que es <strong>generado con IA</strong>: en el anuncio, la bienvenida y la clase.</li>
+      <li><strong>No inventes testimonios</strong> de clientes.</li>
+      <li><strong>No hagas pasar a un avatar</strong> por médico, abogado u otro profesional.</li>
+    </ul>
+    <ul class="small">
+      <li>Guardá el <strong>permiso por escrito</strong> de cualquier persona que aparezca.</li>
+      <li>Protegé tu <strong>video base</strong> y tus cuentas: con ellos alguien podría clonarte.</li>
+    </ul>
+  </div>
+  <p class="small muted" style="margin-top:.8em">Son consejos de criterio, no requisitos de las plataformas.</p>
+</section>
+
+<!-- 14 -->
+<section>
+  <h2>Cómo elegir</h2>
+  <ol>
+    <li>¿Querés <strong>tu cara</strong> o un actor de biblioteca?</li>
+    <li>¿Necesitás <strong>español rioplatense</strong>?</li>
+    <li>¿Cuántos <strong>minutos por mes</strong> vas a generar?</li>
+    <li>¿Lo vas a <strong>automatizar</strong> con API?</li>
+  </ol>
+  <div class="quote">Antes de pagar un plan grande: el <strong>mismo guion de 30 segundos</strong> en dos herramientas, con planes gratis o de entrada.</div>
+</section>
+
+<!-- 16 -->
+<section>
+  <h2>Para llevarte</h2>
+  <div class="cols">
+    <ul>
+      <li>Hay <strong>tres tipos</strong> de avatar.</li>
+      <li>Para <strong>tu cara y voz</strong>, HeyGen es el punto de partida.</li>
+      <li>Probá con <strong>tu guion</strong>.</li>
+    </ul>
+    <ul>
+      <li>El <strong>consentimiento</strong> es obligatorio para clonar a alguien.</li>
+      <li>Poné <strong>"generado con IA"</strong>.</li>
+      <li>Confirmá <strong>precios</strong> antes de pagar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="center-text" data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <h1>¿Preguntas?</h1>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    width: 1280,
+    height: 720,
+    margin: 0.06
+  });
+  document.querySelectorAll('.clip').forEach(function(c){
+    var v=c.querySelector('video'), src=c.querySelector('source');
+    var mark=function(){ c.classList.add('pending'); };
+    if(src){ src.addEventListener('error',mark); }
+    if(v){ v.addEventListener('error',mark); }
+  });
+  (function(){
+    var tabla=document.getElementById('tabla-puntajes'); if(!tabla) return;
+    var KEY='avatares-puntajes-v2';
+    var celdas=Array.prototype.slice.call(tabla.querySelectorAll('td.ed'));
+    var guardado={}; try{ guardado=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+    function num(t){ var n=parseFloat(String(t).replace(',','.')); return isNaN(n)?null:n; }
+    function totales(){
+      Array.prototype.forEach.call(tabla.rows,function(tr){
+        var tot=tr.querySelector('td.tot'); if(!tot) return;
+        var v=Array.prototype.map.call(tr.querySelectorAll('td.ed'),function(c){return num(c.textContent);}).filter(function(x){return x!==null;});
+        tot.textContent=v.length?(v.reduce(function(a,b){return a+b;},0)/v.length).toFixed(1).replace('.',','):'—';
+      });
+    }
+    function guardar(){ var o={}; celdas.forEach(function(c,i){ o[i]=c.textContent; }); try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+    celdas.forEach(function(c,i){ if(guardado[i]) c.textContent=guardado[i]; c.addEventListener('input',function(){ totales(); guardar(); }); });
+    totales();
+    document.getElementById('borrar-puntajes').addEventListener('click',function(ev){ ev.preventDefault(); if(confirm('¿Borrar todos los puntajes?')){ celdas.forEach(function(c){c.textContent='';}); totales(); guardar(); } });
+  })();  (function(){
+    var rv=document.getElementById('revelar'); if(!rv) return;
+    var on=false;
+    rv.addEventListener('click',function(ev){ ev.preventDefault(); on=!on;
+      document.querySelectorAll('#tabla-puntajes td.rev').forEach(function(c){ c.textContent=on?c.getAttribute('data-real'):'?'; c.classList.toggle('on',on); });
+      rv.firstChild.textContent=on?'Ocultar herramientas':'Revelar herramientas'; });
+    var n=document.getElementById('notas-v1');
+    if(n){ try{ n.value=localStorage.getItem('avatares-notas-v1')||''; }catch(e){} n.addEventListener('input',function(){ try{ localStorage.setItem('avatares-notas-v1',n.value); }catch(e){} }); }
+  })();</script>
+</body>
+</html>

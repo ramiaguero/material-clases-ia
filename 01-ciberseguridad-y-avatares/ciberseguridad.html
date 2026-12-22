@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ciberseguridad para infoproductores</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<style>
+  :root {
+    --bg: #14110f;
+    --panel: #201b17;
+    --line: #3a312a;
+    --text: #f2ebe3;
+    --muted: #b3a79a;
+    --accent: #e8825a;
+    --accent2: #f0b27a;
+    --ok: #7bc58f;
+    --bad: #e06c6c;
+    --r-background-color: var(--bg);
+    --r-main-color: var(--text);
+    --r-heading-color: #fff;
+    --r-link-color: var(--accent);
+    --r-main-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r-heading-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r-code-font: "Cascadia Code", Consolas, monospace;
+    --r-main-font-size: 34px;
+  }
+  .reveal { font-weight: 400; }
+  .reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: -0.01em; }
+  .reveal h1 { font-size: 2.1em; }
+  .reveal h2 { font-size: 1.45em; margin-bottom: .5em; }
+  .reveal h3 { font-size: 1em; color: var(--accent2); }
+  .reveal .slides section { text-align: left; }
+  .reveal .slides section.center-text { text-align: center; }
+  .reveal ul, .reveal ol { display: block; margin-left: 1em; }
+  .reveal li { margin: .35em 0; }
+  .reveal li::marker { color: var(--accent); }
+  .reveal .muted { color: var(--muted); }
+  .reveal .accent { color: var(--accent); }
+  .reveal .small { font-size: .72em; }
+  .reveal .tag {
+    display: inline-block; font-size: .5em; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: .15em .8em; margin-bottom: 1em;
+  }
+  .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .reveal .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .reveal .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  .reveal .card h3 { margin: 0 0 .3em; }
+  .reveal .card p { margin: 0; font-size: .78em; color: var(--muted); line-height: 1.35; }
+  .reveal .card.bad { border-color: var(--bad); }
+  .reveal .card.ok { border-color: var(--ok); }
+  .reveal .card.bad h3 { color: var(--bad); }
+  .reveal .card.ok h3 { color: var(--ok); }
+  .reveal .quote {
+    background: var(--panel); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+    padding: 14px 22px; font-size: .8em; line-height: 1.4; margin: .5em 0;
+  }
+  .reveal table { font-size: .68em; border-collapse: collapse; width: 100%; }
+  .reveal th { color: var(--accent2); text-align: left; border-bottom: 2px solid var(--line); padding: .3em .6em; }
+  .reveal td { border-bottom: 1px solid var(--line); padding: .3em .6em; vertical-align: top; }
+  .reveal code { background: #2a231d; color: var(--accent2); padding: .05em .4em; border-radius: 6px; font-size: .9em; }
+  .reveal .progress { color: var(--accent); }
+  .reveal .slide-number { color: var(--muted); background: transparent; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 -->
+<section data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <span class="tag">Parte 1 · Tu seguridad personal</span>
+  <h2>Tu negocio vive en tus cuentas</h2>
+  <ul>
+    <li>Tu <strong>mail</strong>, tu plataforma de cobros, tus redes, tu hosting, tu cuenta de IA.</li>
+    <li>Si alguien entra a una de esas cuentas, <strong>entra a tu negocio</strong>.</li>
+    <li>Son <strong>cinco hábitos</strong>, y con eso evitás la mayoría de los problemas.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section>
+  <span class="tag">Parte 1</span>
+  <h2>Primero el mail, y una clave distinta por cuenta</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Tu mail es la llave maestra</h3>
+      <p>Desde ahí se "recuperan" todas las demás cuentas. Si te roban el mail, pueden entrar a todo lo demás.</p>
+    </div>
+    <div class="card">
+      <h3>Contraseñas</h3>
+      <p><strong>Largas</strong> (una frase) y <strong>distintas</strong> en cada cuenta. Usá un <strong>gestor de contraseñas</strong> para no tener que acordarte.</p>
+    </div>
+  </div>
+  <div class="quote">Si usás la misma clave en todos lados, una filtración en un sitio chico abre todo lo demás.</div>
+</section>
+
+<!-- 3 -->
+<section>
+  <span class="tag">Parte 1</span>
+  <h2>Verificación en dos pasos</h2>
+  <ul>
+    <li>Además de la clave, te pide <strong>algo más</strong>: un código o una llave.</li>
+    <li>Activala <strong>ya</strong> en: mail, plataforma de cobros, redes, GitHub, hosting y tu cuenta de IA.</li>
+    <li>Mejor una <strong>app autenticadora</strong> o una <strong>passkey</strong> (llave de acceso) que un código por SMS.</li>
+    <li>Guardá los <strong>códigos de recuperación</strong> en un lugar seguro, fuera de tu mail.</li>
+  </ul>
+  <div class="quote"><strong>Regla de oro:</strong> nadie te pide jamás tu código de verificación. Si alguien lo pide, es una estafa.</div>
+</section>
+
+<!-- 4 -->
+<section>
+  <span class="tag">Parte 1</span>
+  <h2>Estafas: cómo se ven</h2>
+  <table>
+    <tr><th>La excusa</th><th>El objetivo</th></tr>
+    <tr><td>"Tu cuenta va a ser suspendida"</td><td>Que entres a un link falso y pongas tu clave.</td></tr>
+    <tr><td>Falso soporte de una plataforma</td><td>Que les pases un código o instales algo.</td></tr>
+    <tr><td>Comprobante de pago o "cobro" falso</td><td>Que hagas clic o entregues el acceso antes de cobrar.</td></tr>
+    <tr><td>Una oferta o colaboración "increíble"</td><td>Que descargues un archivo o programa.</td></tr>
+    <tr><td>Audio o video de un conocido pidiendo algo urgente (voz o cara clonadas)</td><td>Que mandes plata o accesos sin verificar.</td></tr>
+  </table>
+  <div class="quote">Si hay <strong>urgencia</strong>, <strong>miedo</strong> o <strong>premio</strong>: frená y <strong>verificá por otro canal</strong>. Entrá escribiendo vos la dirección, o llamá al número que ya tenías.</div>
+</section>
+
+<!-- 5 -->
+<section>
+  <span class="tag">Parte 1</span>
+  <h2>Tu compu, y copias de lo importante</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Tu equipo</h3>
+      <p>Sistema y navegador <strong>actualizados</strong>. Cuidá qué <strong>programas y extensiones</strong> instalás: que sean de fuentes confiables.</p>
+    </div>
+    <div class="card">
+      <h3>Copias de seguridad</h3>
+      <p>Lo que vendés, tus materiales, tu base de clientes y tus proyectos: <strong>al menos dos copias</strong>, una <strong>fuera de tu compu</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <span class="tag">Parte 2 · Cuando creás con Claude</span>
+  <h2>Que funcione no es lo mismo que que sea seguro</h2>
+  <ul>
+    <li>Claude arma una app, una landing o un checkout <strong>rápido y funcionando</strong>.</li>
+    <li>Pero no te avisa de todo lo que <strong>quedó expuesto</strong> si no se lo pedís.</li>
+    <li>La responsabilidad de lo que publicás es <strong>tuya</strong>, igual que si lo hiciera un desarrollador.</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section>
+  <span class="tag">Parte 2</span>
+  <h2>Las claves son como contraseñas</h2>
+  <div class="cols">
+    <div class="card bad">
+      <h3>Nunca</h3>
+      <p>En el chat con la IA, dentro del código, ni en un repositorio público de GitHub. Un bot puede encontrarla en minutos.</p>
+    </div>
+    <div class="card ok">
+      <h3>Siempre</h3>
+      <p>Guardadas como <strong>variables de entorno</strong>, repositorio <strong>privado</strong>, y la clave <strong>secreta</strong> separada de la pública.</p>
+    </div>
+  </div>
+  <div class="quote">Si una clave se expuso, aunque sea una vez: <strong>rotala</strong> (cambiala por una nueva). Borrarla no alcanza.</div>
+</section>
+
+<!-- 9 -->
+<section>
+  <span class="tag">Parte 2</span>
+  <h2>Tus clientes: datos y lo que vendés</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Datos de clientes</h3>
+      <p>Guardá <strong>solo lo necesario</strong>. No pegues datos reales de clientes en una IA para "probar": usá datos de ejemplo.</p>
+    </div>
+    <div class="card">
+      <h3>Esconder no es proteger</h3>
+      <p>Algo que se paga (un curso, un archivo, un acceso) con un link "difícil de adivinar" <strong>no está protegido</strong>. Tiene que pedir un <strong>login real</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section>
+  <span class="tag">Parte 2</span>
+  <h2>Pagos: no confíes en lo que ve el cliente</h2>
+  <ul>
+    <li>Que el cliente llegue a una página de "gracias" <strong>no prueba</strong> que pagó.</li>
+    <li>El pago se confirma <strong>desde la plataforma de cobros</strong> hacia tu sistema (el webhook), como vimos en clase.</li>
+    <li>Probá primero en <strong>modo de prueba</strong> y recién después pasá a producción.</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section>
+  <span class="tag">Parte 2</span>
+  <h2>Qué permisos le das a Claude</h2>
+  <ul>
+    <li><strong>Leé lo que te pide aprobar</strong> antes de decir que sí.</li>
+    <li>Con <code>/permissions</code> definís qué puede y qué no. Las reglas <strong>deny</strong> valen siempre.</li>
+    <li>Lo que nunca debe tocar (por ejemplo el archivo <code>.env</code> con tus claves) va en deny.</li>
+    <li>Conectá solo los <strong>conectores</strong> que necesitás: dan acceso real a tus cuentas.</li>
+  </ul>
+  <div class="quote">Los modos automáticos <strong>no garantizan seguridad</strong>. Sigue siendo tu criterio.</div>
+</section>
+
+<!-- 12 -->
+<section>
+  <span class="tag">Parte 2</span>
+  <h2>Cuidado con lo que Claude lee e instala</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Textos con trampa</h3>
+      <p>Una página, un mail o un documento de otra persona puede traer <strong>órdenes escondidas</strong> para la IA. Si Claude lo lee, puede intentar obedecerlas.</p>
+    </div>
+    <div class="card">
+      <h3>Cosas de terceros</h3>
+      <p>Prompts, skills, plugins y mods de desconocidos: <strong>revisalos</strong> antes de usarlos. Un mod corre con tus permisos.</p>
+    </div>
+  </div>
+  <div class="quote">Si Claude propone algo raro tras leer contenido ajeno, <strong>no lo aprobés</strong> hasta entender por qué.</div>
+</section>
+
+<!-- 13 -->
+<section>
+  <span class="tag">Parte 2</span>
+  <h2>Checklist antes de publicar</h2>
+  <ul>
+    <li>☐ Las <strong>claves</strong> no están en el código ni en el chat.</li>
+    <li>☐ El repositorio es <strong>privado</strong>.</li>
+    <li>☐ Lo que se vende pide <strong>login real</strong>.</li>
+    <li>☐ Los pagos se confirman por <strong>webhook</strong>.</li>
+    <li>☐ Probé con <strong>datos de prueba</strong>.</li>
+    <li>☐ Tengo un <strong>commit</strong> o copia para volver atrás.</li>
+  </ul>
+</section>
+
+<!-- 14 -->
+<section>
+  <span class="tag">Y si algo sale mal</span>
+  <h2>Los primeros pasos</h2>
+  <ol>
+    <li><strong>Cambiá la contraseña del mail</strong> primero y cerrá todas las sesiones abiertas.</li>
+    <li><strong>Rotá las claves</strong> que se hayan podido exponer.</li>
+    <li>Avisá a la <strong>plataforma de cobros</strong> y a quienes puedan estar afectados.</li>
+    <li>Guardá <strong>capturas y fechas</strong> de lo que pasó.</li>
+    <li>Revisá <strong>qué cambió</strong> y volvé a un punto de guardado limpio.</li>
+  </ol>
+</section>
+
+<!-- 15 -->
+<section>
+  <h2>Para llevarte</h2>
+  <div class="cols">
+    <ul>
+      <li><strong>Mail</strong> blindado primero.</li>
+      <li><strong>Dos pasos</strong> en todo.</li>
+      <li><strong>Desconfiá</strong> de la urgencia.</li>
+      <li><strong>Verificá</strong> por otro canal.</li>
+    </ul>
+    <ul>
+      <li><strong>Claves</strong> fuera del código.</li>
+      <li><strong>Login real</strong>, no links escondidos.</li>
+      <li><strong>Permisos</strong> con criterio.</li>
+      <li><strong>Revisá</strong> antes de publicar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="center-text" data-background-gradient="linear-gradient(160deg,#1b1410 0%,#2b1a12 100%)">
+  <h1>¿Preguntas?</h1>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    width: 1280,
+    height: 720,
+    margin: 0.06
+  });
+</script>
+</body>
+</html>
